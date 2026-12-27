@@ -217,9 +217,98 @@
     text-align: center; transform: translateY(-160%); transition: transform .3s; pointer-events: none; box-shadow: 0 8px 30px rgba(0,0,0,.5); }
   .toast.show { transform: none; }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+  /* ================= v6 «Neon Vinyl» ================= */
+  html { background: #07070b; }
+  html, body { background: transparent; }
+  body { --bg: #07070b; }
+  /* living aurora behind every page, tinted with the cover colour */
+  .aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: #07070b; pointer-events: none; }
+  .aurora i { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; filter: blur(80px); opacity: .32;
+    animation: drift 26s ease-in-out infinite alternate; transition: background 1.5s; }
+  .aurora i:nth-child(1) { background: rgb(var(--dyn)); left: -30vmax; top: -30vmax; }
+  .aurora i:nth-child(2) { background: #7b2ff7; right: -35vmax; top: 10vh; animation-duration: 32s; animation-delay: -8s; }
+  .aurora i:nth-child(3) { background: #ff2e88; left: -10vmax; bottom: -45vmax; animation-duration: 38s; animation-delay: -16s; opacity: .22; }
+  @keyframes drift { 50% { transform: translate(12vw, 8vh) scale(1.15); } 100% { transform: translate(-6vw, 14vh) scale(.9); } }
+  .aurora::after { content: ""; position: absolute; inset: 0; opacity: .07; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  h1 { font-size: 34px; letter-spacing: -1px; background: linear-gradient(90deg, #fff, rgb(var(--dyn)) 140%);
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+  h2 { font-size: 22px; }
+  .hello { font-size: 14px; color: rgba(255,255,255,.6); }
+
+  /* glass everywhere */
+  .chip { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .chip.on { background: #fff; color: #111; box-shadow: 0 6px 24px rgb(var(--dyn) / .35); }
+  .search { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-radius: 16px; }
+  .row { padding: 7px 8px; margin: 0 -8px; }
+  .row:active { background: rgba(255,255,255,.06); }
+  .cv { border-radius: 12px; }
+  .rank { width: 34px; font-size: 26px; font-weight: 900; font-style: italic; color: transparent; -webkit-text-stroke: 1.2px rgba(255,255,255,.45); }
+  .row:nth-child(-n+3) .rank { -webkit-text-stroke: 0; background: linear-gradient(180deg, #fff, rgb(var(--dyn))); -webkit-background-clip: text; background-clip: text; }
+  .row.playing .rank { -webkit-text-stroke: 0; color: rgb(var(--dyn)); }
+  .tile .sq { border-radius: 20px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), 0 10px 30px rgba(0,0,0,.35); }
+  .tile .sq::after { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(255,255,255,.22), transparent 40%); pointer-events: none; }
+  .tile .sq .emo { transform: rotate(12deg); filter: drop-shadow(0 6px 10px rgba(0,0,0,.35)); transition: transform .3s; }
+  .tile:active .sq .emo { transform: rotate(-8deg) scale(1.2); }
+
+  /* hero: the orb */
+  .hero { height: 330px; border-radius: 32px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .hero b { font-size: 34px; letter-spacing: -1px; }
+  .bigplay { width: 74px; height: 74px; background: #fff; color: #111; box-shadow: 0 0 0 8px rgba(255,255,255,.08), 0 10px 40px rgb(var(--dyn) / .6); }
+
+  /* floating tab bar with a sliding light */
+  .tabbar { left: 16px; right: 16px; bottom: calc(10px + var(--safe-b)); height: var(--tab-h); padding: 0; max-width: 568px; margin: 0 auto;
+    border-radius: 30px; border: 1px solid rgba(255,255,255,.1); background: rgba(20,20,28,.62); box-shadow: 0 12px 40px rgba(0,0,0,.5); }
+  .tabbar .ind { position: absolute; top: 6px; bottom: 6px; left: 6px; width: calc((100% - 12px) / 3); border-radius: 24px;
+    background: rgb(var(--dyn) / .18); box-shadow: inset 0 0 0 1px rgb(var(--dyn) / .35), 0 0 24px rgb(var(--dyn) / .25);
+    transform: translateX(calc(var(--i, 0) * 100%)); transition: transform .45s cubic-bezier(.3,1.4,.5,1), background 1s; }
+  .tabbar button { position: relative; z-index: 1; }
+  .tabbar button.on { color: #fff; }
+  .tabbar button.on svg { filter: drop-shadow(0 0 8px rgb(var(--dyn))); }
+  .page { padding-bottom: calc(var(--tab-h) + 110px + var(--safe-b)); }
+  .mini { bottom: calc(var(--tab-h) + var(--safe-b) + 18px); left: 16px; right: 16px; max-width: 568px; border-radius: 22px; height: 62px;
+    background: linear-gradient(90deg, rgb(var(--dyn) / .32), rgb(var(--dyn) / .1)), rgba(24,24,32,.8); border: 1px solid rgba(255,255,255,.1);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+  .mini .prog { height: 3px; border-radius: 2px; }
+  /* the mini cover is a small spinning record */
+  .mini .cv { border-radius: 50%; animation: spin 6s linear infinite; box-shadow: 0 0 0 3px #111, 0 0 0 4px rgba(255,255,255,.15); }
+  .mini .cv::after { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: #111; }
+  .paused .mini .cv { animation-play-state: paused; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* full player: a record on a turntable */
+  .art { position: relative; }
+  #art { position: relative; display: grid; place-items: center; }
+  .ringviz { position: absolute; left: 50%; top: 50%; width: min(104vw, 64vh, 520px); aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; }
+  .disc { position: relative; width: min(82vw, 48vh, 400px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center;
+    background: repeating-radial-gradient(circle, #121212 0 2px, #1b1b1b 2px 3px), #111;
+    box-shadow: 0 30px 80px rgba(0,0,0,.7), 0 0 calc(30px + var(--glow) * 110px) calc(var(--glow) * 22px) rgb(var(--dyn) / calc(.3 + var(--glow) * .5));
+    animation: spin 7s linear infinite; transition: transform .5s cubic-bezier(.3,1.3,.5,1); }
+  .paused .disc { animation-play-state: paused; }
+  .disc::before { content: ""; position: absolute; inset: 0; border-radius: 50%;
+    background: conic-gradient(from 30deg, transparent 0 12%, rgba(255,255,255,.14) 16%, transparent 22% 58%, rgba(255,255,255,.1) 62%, transparent 68%); }
+  .disc .cv, .art .disc .cv { width: 46%; height: auto; aspect-ratio: 1; border-radius: 50%; font-size: 44px; box-shadow: 0 0 0 6px rgba(0,0,0,.6); transform: none; }
+  .paused .art .disc .cv { transform: none; }
+  .disc .hole { position: absolute; width: 4.5%; aspect-ratio: 1; border-radius: 50%; background: #07070b; box-shadow: inset 0 0 0 2px rgba(255,255,255,.2); }
+  .arm { position: absolute; right: max(2vw, calc(50% - min(41vw, 24vh, 200px) - 34px)); top: calc(50% - min(41vw, 24vh, 200px) - 14px); width: 34px; height: 62%;
+    transform-origin: 17px 17px; transform: rotate(-28deg); transition: transform .8s cubic-bezier(.4,1.4,.5,1); pointer-events: none; z-index: 2;
+    filter: drop-shadow(0 8px 12px rgba(0,0,0,.6)); }
+  body:not(.paused) .arm { transform: rotate(0deg); }
+  .lyrics .disc, .lyrics .arm, .lyrics .ringviz { opacity: 0; transform: scale(.7); pointer-events: none; }
+  .burst { position: absolute; left: 50%; top: 50%; font-size: 30px; pointer-events: none; z-index: 5; animation: burst .9s cubic-bezier(.2,.8,.3,1) forwards; }
+  @keyframes burst { 0% { transform: translate(-50%, -50%) scale(.2); opacity: 1; } 100% { transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1.3) rotate(var(--r)); opacity: 0; } }
+  .bigheart { position: absolute; left: 50%; top: 50%; font-size: 110px; z-index: 6; pointer-events: none; animation: bigheart .8s ease-out forwards; }
+  @keyframes bigheart { 0% { transform: translate(-50%, -50%) scale(0); } 30% { transform: translate(-50%, -50%) scale(1.15); } 70% { opacity: 1; } 100% { transform: translate(-50%, -60%) scale(1); opacity: 0; } }
+  .info b { font-size: 26px; letter-spacing: -.6px; }
+  .ctrl .pp { box-shadow: 0 0 0 8px rgba(255,255,255,.07), 0 10px 40px rgb(var(--dyn) / .55); }
+  .acts { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: 22px; padding: 2px 6px; }
 </style>
 </head>
 <body class="paused">
+<div class="aurora"><i></i><i></i><i></i></div>
 
 <section class="page on" id="p-home">
   <div class="top"><div><div class="hello" id="hello"></div></div><div class="avatar" id="avatar"></div></div>
@@ -263,7 +352,8 @@
   <div class="prog" id="mini-prog"></div>
 </div>
 
-<nav class="tabbar">
+<nav class="tabbar" id="tabbar">
+  <span class="ind"></span>
   <button class="on" data-p="home" id="tb-home"></button>
   <button data-p="search" id="tb-search"></button>
   <button data-p="coll" id="tb-coll"></button>
@@ -272,7 +362,10 @@
 <section class="full" id="full">
   <div class="backdrop" id="backdrop"></div>
   <div class="bar"><button class="ib" id="close" aria-label="close"></button><span id="from"></span><button class="ib" id="qbtn" aria-label="queue"></button></div>
-  <div class="art"><div id="art"></div><div class="lyr" id="lyr"></div></div>
+  <div class="art"><canvas class="ringviz" id="ring"></canvas><div id="art"></div>
+    <svg class="arm" viewBox="0 0 34 260" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="#2a2a2e" stroke="#555" stroke-width="2"/><circle cx="17" cy="17" r="6" fill="#bbb"/>
+      <path d="M17 17 L17 200 L8 232" stroke="#d9d9d9" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="0" y="226" width="20" height="30" rx="4" fill="#d9d9d9" transform="rotate(18 8 232)"/></svg>
+    <div class="lyr" id="lyr"></div></div>
   <div class="info"><div class="t"><b id="f-title">—</b><span id="f-artist"></span></div></div>
   <div class="seek" id="seek"><div class="track"><div class="fill" id="fill"></div><div class="knob" id="knob"></div></div>
     <div class="times"><span id="cur">0:00</span><span id="dur">0:00</span></div></div>
@@ -297,7 +390,7 @@
 <script>
 const tg = window.Telegram && window.Telegram.WebApp;
 const init = tg ? tg.initData : "";
-if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor("#0d0d0d"); tg.setBackgroundColor("#0d0d0d"); tg.setBottomBarColor && tg.setBottomBarColor("#0d0d0d"); } catch (e) {} }
+if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor("#07070b"); tg.setBackgroundColor("#07070b"); tg.setBottomBarColor && tg.setBottomBarColor("#07070b"); } catch (e) {} }
 function haptic(kind) {
   try { const h = tg && tg.HapticFeedback; if (!h) return; kind === "ok" ? h.notificationOccurred("success") : h.impactOccurred(kind || "light"); } catch (e) {}
 }
@@ -445,6 +538,7 @@ function show(p) {
   page = p;
   document.querySelectorAll(".page").forEach(s => s.classList.toggle("on", s.id === "p-" + p));
   document.querySelectorAll(".tabbar button").forEach(b => b.classList.toggle("on", b.dataset.p === (p === "detail" ? prevPage : p)));
+  $("tabbar").style.setProperty("--i", ["home", "search", "coll"].indexOf(p === "detail" ? prevPage : p));
   scrollTo(0, 0);
   document.body.classList.remove("norise"); clearTimeout(show.t); show.t = setTimeout(() => document.body.classList.add("norise"), 700);
   renderPage();
@@ -618,7 +712,7 @@ async function playCurrent() {
   $("mini-cv").innerHTML = cover(it);
   $("mini-title").textContent = name; $("mini-artist").textContent = "⏳ " + (artist || "");
   $("f-title").textContent = name; $("f-artist").textContent = artist;
-  $("art").innerHTML = cover(it, true);
+  $("art").innerHTML = `<div class="disc">${cover(it, true)}<div class="hole"></div></div>`;
   const src = imgOf(it, true);
   $("backdrop").style.background = src ? `center/cover url("${src}"), ${grad(it.title)}` : grad(it.title);
   tint(it); resetLyrics(); syncLike(); renderQueue();
@@ -715,28 +809,65 @@ function drawWave(t) {
     document.documentElement.style.setProperty("--glow", Math.max(0, pulse * 1.3 - .15).toFixed(3));
     if (full.classList.contains("lyrics")) syncLyrics();
   }
+  if (full.classList.contains("show")) drawRing(t);
   if (page !== "home" || !cv.width) return;
-  const w = cv.width, h = cv.height, d = devicePixelRatio;
-  cx.fillStyle = "#000"; cx.fillRect(0, 0, w, h);
-  const cols = [`rgb(${dyn.join(",")})`, "#ff8a3d", "#ff3d7f", "#9b5cff", "#3dc8ff"];
+  drawOrb(t);
+}
+/* hero: a glowing orb that breathes, wobbles and throws sparks with the music */
+const sparks = Array.from({length: 46}, () => ({a: Math.random() * 6.28, r: .25 + Math.random() * .5, s: .2 + Math.random() * .8, z: Math.random()}));
+function drawOrb(t) {
+  const w = cv.width, h = cv.height, d = devicePixelRatio, cxm = w / 2, cym = h * .5;
+  cx.clearRect(0, 0, w, h);
+  const base = Math.min(w, h) * (.27 + energy * .06);
+  const cols = [`rgb(${dyn.join(",")})`, "#ff2e88", "#7b2ff7", "#22d3ee"];
   cx.globalCompositeOperation = "lighter";
   for (let k = 0; k < cols.length; k++) {
-    const amp = h * (.07 + energy * .16) * (1 - k * .1), speed = t / (1400 + k * 260), yb = h * (.5 + (k - 2) * .045);
-    const g = cx.createLinearGradient(0, 0, w, 0);
-    g.addColorStop(0, "transparent"); g.addColorStop(.5, cols[k]); g.addColorStop(1, "transparent");
-    cx.strokeStyle = g; cx.lineWidth = (2.2 + energy * 3) * d; cx.globalAlpha = .75;
     cx.beginPath();
-    for (let x = 0; x <= w; x += 6 * d) {
-      const p = x / w;
-      const y = yb + Math.sin(p * 6.3 + speed + k) * amp * Math.sin(p * Math.PI) + Math.sin(p * 13 - speed * 1.7) * amp * .25;
-      x ? cx.lineTo(x, y) : cx.moveTo(x, y);
+    for (let i = 0; i <= 64; i++) {
+      const a = i / 64 * Math.PI * 2;
+      const wob = Math.sin(a * 3 + t / (900 + k * 170) + k) * .09 + Math.sin(a * 5 - t / (700 + k * 90)) * .05 * (1 + energy * 3);
+      const r = base * (1 - k * .08) * (1 + wob);
+      const x = cxm + Math.cos(a) * r, y = cym + Math.sin(a) * r;
+      i ? cx.lineTo(x, y) : cx.moveTo(x, y);
     }
-    cx.stroke();
+    const g = cx.createRadialGradient(cxm, cym, 0, cxm, cym, base * 1.2);
+    g.addColorStop(0, "rgba(255,255,255,.0)"); g.addColorStop(.55, cols[k]); g.addColorStop(1, "transparent");
+    cx.fillStyle = g; cx.globalAlpha = .38; cx.fill();
+  }
+  cx.globalAlpha = 1;
+  for (const p of sparks) {
+    p.a += .002 * p.s * (1 + energy * 6);
+    const rr = Math.min(w, h) * (p.r + energy * .12 * p.z);
+    const x = cxm + Math.cos(p.a) * rr * 1.5, y = cym + Math.sin(p.a) * rr * .75;
+    cx.fillStyle = p.z > .5 ? "#fff" : `rgb(${dyn.join(",")})`;
+    cx.globalAlpha = .25 + p.z * .6;
+    cx.beginPath(); cx.arc(x, y, (1 + p.z * 1.8) * d * (1 + energy), 0, 6.28); cx.fill();
   }
   cx.globalCompositeOperation = "source-over"; cx.globalAlpha = 1;
-  const rg = cx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w * .6);
-  rg.addColorStop(0, "transparent"); rg.addColorStop(1, "rgba(0,0,0,.55)");
-  cx.fillStyle = rg; cx.fillRect(0, 0, w, h);
+}
+/* full player: a ring of light bars around the record */
+const rc = $("ring"), rx = rc.getContext("2d");
+let ringBars = new Array(48).fill(0);
+function drawRing(t) {
+  const r0 = rc.getBoundingClientRect();
+  if (!r0.width) return;
+  const W = Math.round(r0.width * devicePixelRatio);
+  if (rc.width !== W) { rc.width = W; rc.height = W; }
+  const c = W / 2, n = ringBars.length, inner = W * .41;
+  rx.clearRect(0, 0, W, W);
+  for (let i = 0; i < n; i++) {
+    const half = i < n / 2 ? i : n - 1 - i;  // mirrored, so it looks balanced
+    let v = audio.paused ? 0 : .25 + .2 * Math.sin(t / 180 + half * .7) * Math.sin(t / 530 + half);
+    if (analyser && freq && !audio.paused) v = freq[Math.min(freq.length - 1, 1 + half)] / 255;
+    ringBars[i] += (v - ringBars[i]) * .25;
+    const a = i / n * Math.PI * 2 - Math.PI / 2, len = W * .02 + ringBars[i] * W * .085;
+    rx.strokeStyle = `rgba(${dyn.join(",")},${.35 + ringBars[i] * .65})`;
+    rx.lineWidth = W * .012; rx.lineCap = "round";
+    rx.beginPath();
+    rx.moveTo(c + Math.cos(a) * inner, c + Math.sin(a) * inner);
+    rx.lineTo(c + Math.cos(a) * (inner + len), c + Math.sin(a) * (inner + len));
+    rx.stroke();
+  }
 }
 requestAnimationFrame(drawWave);
 
@@ -848,6 +979,31 @@ $("like").onclick = async () => {
     haptic(r.liked ? "ok" : "light"); toast(S(r.liked ? "likedT" : "unlikedT")); syncLike();
   } catch (e) { toast(e.message); }
 };
+
+/* double tap the record: like it, with a burst of hearts */
+let lastTap = 0;
+$("art").addEventListener("click", () => {
+  const now = Date.now();
+  if (now - lastTap < 320) {
+    lastTap = 0;
+    hearts();
+    if (!isLiked(current())) $("like").onclick();
+  } else lastTap = now;
+});
+function hearts() {
+  const box = document.querySelector(".art");
+  const big = document.createElement("div"); big.className = "bigheart"; big.textContent = "❤️"; box.appendChild(big);
+  setTimeout(() => big.remove(), 900);
+  for (let i = 0; i < 14; i++) {
+    const h = document.createElement("span"); h.className = "burst";
+    h.textContent = ["❤️", "💖", "✨", "💜", "🔥"][i % 5];
+    const a = Math.random() * 6.28, r = 90 + Math.random() * 120;
+    h.style.setProperty("--x", Math.cos(a) * r + "px"); h.style.setProperty("--y", Math.sin(a) * r + "px");
+    h.style.setProperty("--r", (Math.random() * 120 - 60) + "deg");
+    box.appendChild(h); setTimeout(() => h.remove(), 1000);
+  }
+  haptic("ok");
+}
 
 /* sleep timer: off -> 15 -> 30 -> 60 min -> off */
 let sleepMin = 0, sleepT = null;
