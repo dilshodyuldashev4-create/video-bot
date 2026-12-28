@@ -1391,3 +1391,23 @@ async def test_mini_app_url_from_quick_tunnel(env, monkeypatch):
 async def _feed_text(session, text):
     msg = Message(message_id=999, date=NOW, chat=CHAT, from_user=USER, text=text).as_(session.bot)
     return session.dp.feed_update(session.bot, Update(update_id=99999, message=msg).as_(session.bot))
+
+
+async def test_mini_app_play_does_not_leave_track_in_chat(env, monkeypatch):
+    """A song started in the Mini App plays only there: the helper copy in the chat is removed."""
+    from aiohttp.test_utils import TestClient, TestServer
+    from bot.config import config
+    from bot.webapp import server
+    session, db, _, _, _ = env
+    monkeypatch.setattr(config, "bot_token", "1:test")
+    await db.add_to_library("U1", "LIBFILE", "Hit", "Star", 180)
+    client = TestClient(TestServer(server.make_app(session.bot, db)))
+    await client.start_server()
+    try:
+        h = {"X-Init-Data": _init_data("1:test")}
+        r = await (await client.post("/api/play", headers=h, json={"id": "q:Star - Hit"})).json()
+        assert r["url"].startswith("/api/stream?f=") and "sent" not in r
+        assert session.of(SendAudio), "Telegram needs one upload to give a file id"
+        assert session.of(DeleteMessage), "…but it must not stay in the chat"
+    finally:
+        await client.close()

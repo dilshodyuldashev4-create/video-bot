@@ -720,7 +720,7 @@ async function playCurrent() {
   try {
     if (!it.url) {
       const r = await api("/api/play", {method: "POST", body: JSON.stringify({id: it.id, title: it.title})});
-      it.url = r.url; if (r.fid) it.fid = r.fid; if (r.sent) toast(S("sent"));
+      it.url = r.url; if (r.fid) it.fid = r.fid;
     }
     syncLike(); remember(it); track("play", it);
     if (full.classList.contains("lyrics")) loadLyrics(it);

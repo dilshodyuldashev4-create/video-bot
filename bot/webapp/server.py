@@ -8,6 +8,7 @@ The bot serves the page and a small JSON API on WEBAPP_PORT (8080). Telegram nee
 Requests are authenticated with Telegram's signed initData (no logins).
 """
 import asyncio
+import contextlib
 import hashlib
 import hmac
 import json
@@ -114,8 +115,9 @@ class Api:
         return web.json_response({"name": pl["name"], "items": await self.db.playlist_items(pl["id"])})
 
     async def play(self, request: web.Request) -> web.Response:
-        """id -> a stream URL. fid:<file_id> plays at once; a YouTube / chart track is fetched first
-        (it also arrives in the user's chat with the bot, so they keep it)."""
+        """id -> a stream URL. fid:<file_id> plays at once; a YouTube / chart track is fetched first.
+        Telegram only gives a file id to something sent to a chat, so the track is sent to the user's chat
+        and removed from it at once: it plays only in the player and doesn't pile up in the chat."""
         uid, tg_lang = self.user(request)
         body = await request.json()
         tid = str(body.get("id") or "")
@@ -137,9 +139,11 @@ class Api:
         except Exception:
             log.exception("webapp play failed")
             return web.json_response({"error": t(lang, "error")}, status=500)
+        with contextlib.suppress(Exception):
+            await self.bot.delete_message(uid, msg.message_id)
         if not msg.audio:
             return web.json_response({"error": t(lang, "error")}, status=500)
-        return web.json_response({"url": stream_url(msg.audio.file_id), "fid": msg.audio.file_id, "sent": True})
+        return web.json_response({"url": stream_url(msg.audio.file_id), "fid": msg.audio.file_id})
 
     async def event(self, request: web.Request) -> web.Response:
         """What the user does in the player: play / finish / skip. Feeds the personal stream."""
